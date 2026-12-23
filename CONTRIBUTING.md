@@ -33,7 +33,7 @@ To validate a lexicon change:
 python3 -m json.tool lexicons/world.ptah.your-file.json
 ```
 
-To check a change against the protocol's schema rules, run `goat lex lint lexicons`.
+To check a change against the protocol's schema rules, run `goat lex lint lexicons`. Existing `unlimited-string` and `large-string` warnings are expected; your change shouldn't add new ones.
 
 To test your changes against the live network, follow [GETTING_STARTED.md](GETTING_STARTED.md) to write records against the schemas using your ATProto account.
 
