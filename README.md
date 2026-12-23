@@ -5,7 +5,7 @@
 # The Ptah Protocol
 
 [![License: MIT / Apache-2.0](https://img.shields.io/badge/license-MIT%20%7C%20Apache--2.0-c9a84c?style=flat-square&labelColor=1a251d)](LICENSE)
-[![Schemas](https://img.shields.io/badge/schemas-15%20live-5a9a6a?style=flat-square&labelColor=1a251d)](lexicons/)
+[![Schemas](https://img.shields.io/badge/schemas-17%20live-5a9a6a?style=flat-square&labelColor=1a251d)](lexicons/)
 [![Network](https://img.shields.io/badge/network-AT%20Protocol-4a9fd4?style=flat-square&labelColor=1a251d)](https://atproto.com)
 [![Status](https://img.shields.io/badge/status-schema%20complete-5a9a6a?style=flat-square&labelColor=1a251d)](ROADMAP.md)
 [![Website](https://img.shields.io/badge/website-ptah.world-c9a84c?style=flat-square&labelColor=1a251d)](https://ptah.world)
@@ -110,7 +110,7 @@ The protocol defines fifteen record types plus a shared definitions file.
 
 ## Network Publication
 
-Production schemas are published as `com.atproto.lexicon.schema` records in the [@ptah.world](https://blacksky.community/profile/ptah.world) repository under the `world.ptah.*` namespace. All fifteen schemas are live and resolvable on the ATProto network.
+Production schemas are published as `com.atproto.lexicon.schema` records in the [@ptah.world](https://blacksky.community/profile/ptah.world) repository under the `world.ptah.*` namespace. All fifteen record schemas, the shared definitions, and the `world.ptah.authCreativeRecords` permission set are live and resolvable on the ATProto network.
 
 Lexicon resolution is wired via DNS TXT record:
 - `_lexicon.ptah.world` → `did=did:plc:l45z35sxxjuobp5q65a5vu22`

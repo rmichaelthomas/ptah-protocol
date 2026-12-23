@@ -93,3 +93,27 @@ These are in lines published before this build and were left alone.
 - `world.ptah.usage`: [unlimited-string]: no max length
 - `world.ptah.version`: [unlimited-string]: no max length
 - `world.ptah.world`: [unlimited-string]: no max length; [unlimited-string]: no max length; [unlimited-string]: no max length
+
+## Publication
+
+Published December 23, 2026 with `goat lex publish` from `did:plc:l45z35sxxjuobp5q65a5vu22`. Each schema was then resolved from the network and compared with its local file.
+
+| Schema | Action | Network matches local |
+|---|---|---|
+| `world.ptah.action` | unchanged | yes |
+| `world.ptah.authCreativeRecords` | published | yes |
+| `world.ptah.cadence` | unchanged | yes |
+| `world.ptah.character` | unchanged | yes |
+| `world.ptah.collection` | unchanged | yes |
+| `world.ptah.defs` | unchanged | yes |
+| `world.ptah.event` | updated | yes |
+| `world.ptah.flax` | unchanged | yes |
+| `world.ptah.location` | unchanged | yes |
+| `world.ptah.log` | updated | yes |
+| `world.ptah.origin` | updated | yes |
+| `world.ptah.rhyme` | published | yes |
+| `world.ptah.template` | unchanged | yes |
+| `world.ptah.trace` | updated | yes |
+| `world.ptah.usage` | updated | yes |
+| `world.ptah.version` | unchanged | yes |
+| `world.ptah.world` | unchanged | yes |
