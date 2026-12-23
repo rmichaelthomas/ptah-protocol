@@ -11,6 +11,7 @@ The Ptah Protocol is in active development. Here's where things stand and where 
 - Cadence record type (world.ptah.cadence) — temporal orchestration primitive
 - Rhyme record type (world.ptah.rhyme) — signed resemblance claims
 - Licensing fields on Usage, a `use` relationship on Trace, `sameAs` links on Log and Event, and a permission set for sign-in
+- A `video` right, marks and file fingerprints on Log, and part-level claims on Origin
 - Shared definitions file (world.ptah.defs)
 - Four example world chains (RENAISSANCE, MCU, Spades, tabletop RPG) demonstrating thirteen record types
 - Production schemas published to the ATProto network under `world.ptah.*`

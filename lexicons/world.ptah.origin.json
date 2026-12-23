@@ -64,6 +64,25 @@
             "minimum": 0,
             "maximum": 10000,
             "description": "Contribution share in basis points (100 = 1%)"
+          },
+          "rights": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 640,
+              "maxGraphemes": 64,
+              "knownValues": [
+                "recording",
+                "composition",
+                "video"
+              ]
+            },
+            "description": "Which rights in the target this contribution's share is in. Absent means the contribution is not tied to a particular right"
+          },
+          "targetPart": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "The key of one part inside the target record, such as one mark in a log. Absent means the whole record"
           }
         }
       }

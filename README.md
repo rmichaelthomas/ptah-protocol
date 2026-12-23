@@ -154,7 +154,9 @@ ptah-protocol/
 ├── og_image.png
 ├── scripts/
 │   ├── verify-additions.mjs
-│   └── verify-additions.md
+│   ├── verify-additions.md
+│   ├── verify-session-fields.mjs
+│   └── verify-session-fields.md
 └── lexicons/
     ├── world.ptah.action.json
     ├── world.ptah.authCreativeRecords.json
