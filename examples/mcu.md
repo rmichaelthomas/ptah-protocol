@@ -4,7 +4,7 @@
 
 The MCU is the Template/Character showcase. Iron Man is not Tony Stark. Iron Man is the mantle — the identity that exists independent of who wears it. Tony Stark is one Character instance of that Template. Rhodey as War Machine is another. The MCU tests what happens when intellectual property operates at franchise scale — hundreds of characters, dozens of films, a shared continuity, and a corporate originator whose attribution chain runs through decades of comics creators.
 
-This world demonstrates all fourteen record types, with particular emphasis on Template, Collection, Trace, and Version.
+This world demonstrates twelve record types, with particular emphasis on Template, Collection, Trace, and Version.
 
 ## What This Chain Contains
 
@@ -21,7 +21,7 @@ This world demonstrates all fourteen record types, with particular emphasis on T
 - 1 Usage record (MCU Franchise Terms)
 - 1 Version record (Phase One Release)
 
-Total: 14 records across all 14 record types.
+Total: 14 records across 12 record types.
 
 ---
 
@@ -33,13 +33,13 @@ Total: 14 records across all 14 record types.
   "name": "The Marvel Cinematic Universe",
   "creatorDID": "did:plc:mcu01",
   "description": "A shared cinematic universe built from sixty years of comics. One continuity. Dozens of films. Hundreds of characters. A single corporate originator controlling canon across every medium. The MCU is what happens when world-building becomes an industrial process — and the industry is worth billions.",
-  "sourceType": "originalIP",
+  "sourceType": "world.ptah.defs#sourceTypeOriginalIP",
   "governanceMode": "governed",
   "renderingHints": {
     "tone": "heroic, quippy, high-stakes",
     "era": "contemporary Earth with advanced technology",
     "genre": "superhero, science fiction, action",
-    "aesthetic": "repulsor glow, vibranium sheen, New York skylines, third-act beam in the sky"
+    "aesthetic": "repulsor glow, vibranium sheen, New York skylines, sky beams"
   },
   "canonicalStatus": "world.ptah.defs#canonicalStatusOfficial",
   "createdAt": "2026-04-01T00:00:00Z"

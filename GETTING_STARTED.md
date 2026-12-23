@@ -67,7 +67,7 @@ Everything starts here. A World must exist before anything else can exist inside
   "name": "The World of Gatsby",
   "creatorDID": "did:plc:your-did-here",
   "description": "Long Island, 1922. New money and old money separated by a bay. A man built an empire to win back a woman. The empire was a performance. The woman was a memory.",
-  "sourceType": "publicDomain",
+  "sourceType": "world.ptah.defs#sourceTypePublicDomain",
   "sourceReference": "F. Scott Fitzgerald, The Great Gatsby, 1925. Public domain (U.S.) as of January 1, 2021.",
   "governanceMode": "governed",
   "renderingHints": {
@@ -94,7 +94,7 @@ curl -X POST "https://YOUR_PDS/xrpc/com.atproto.repo.createRecord" \
       "name": "The World of Gatsby",
       "creatorDID": "did:plc:your-did-here",
       "description": "Long Island, 1922. New money and old money separated by a bay. A man built an empire to win back a woman. The empire was a performance. The woman was a memory.",
-      "sourceType": "publicDomain",
+      "sourceType": "world.ptah.defs#sourceTypePublicDomain",
       "sourceReference": "F. Scott Fitzgerald, The Great Gatsby, 1925. Public domain (U.S.) as of January 1, 2021.",
       "governanceMode": "governed",
       "renderingHints": {
@@ -152,7 +152,7 @@ Give your world a place where things happen.
   "description": "Gatsby's house. An imitation of a French Hôtel de Ville. Forty acres of lawn. A marble swimming pool. The whole thing is a stage set for an audience of one.",
   "locationType": "building",
   "depthIndex": 2,
-  "properties": {
+  "locationProperties": {
     "climate": "Long Island summers — humid, golden, lit by lanterns",
     "controllingFaction": "Jay Gatsby, sole owner"
   },
@@ -172,7 +172,7 @@ Something happens. A character acts inside the world.
   "actorDID": "did:plc:your-did-here",
   "characterReference": "at://did:plc:your-did-here/world.ptah.character/CHAR_RKEY",
   "worldReference": "at://did:plc:your-did-here/world.ptah.world/3lr2example",
-  "actionType": "creation",
+  "actionType": "narrative",
   "content": "The lights go on across the lawn. The orchestra arrives. Gatsby stands at the window and watches the green light across the bay. The party is not for the guests. It has never been for the guests.",
   "locationReference": "at://did:plc:your-did-here/world.ptah.location/LOC_RKEY",
   "visibility": "canon",
@@ -186,7 +186,7 @@ Replace `CHAR_RKEY` and `LOC_RKEY` with the record keys from the responses in St
 
 ## What You've Built
 
-Four records. A chain that looks like this:
+Your Flax record, plus a chain of four that looks like this:
 
 ```
 World: The World of Gatsby
@@ -195,7 +195,7 @@ World: The World of Gatsby
         └── Action: The lights go on across the lawn.
 ```
 
-Every record references the World. The Action references both the Character and the Location. The entire chain is traversable — start at any record and follow the AT URIs to reconstruct the full context.
+Every record in the chain references the World. The Action references both the Character and the Location. The entire chain is traversable — start at any record and follow the AT URIs to reconstruct the full context.
 
 This is the fundamental pattern. Everything else in the protocol — Templates, Events, Logs, Origins, Collections, Traces — builds on this same structure of typed records referencing each other through AT URIs.
 
@@ -215,16 +215,16 @@ This is the fundamental pattern. Everything else in the protocol — Templates, 
 
 ## Reading Records
 
-Fetch any record from the network:
+Fetch any record from the PDS that hosts it:
 
 ```bash
-curl "https://public.api.bsky.app/xrpc/com.atproto.repo.getRecord?repo=YOUR_DID&collection=world.ptah.world&rkey=RECORD_KEY"
+curl "https://YOUR_PDS/xrpc/com.atproto.repo.getRecord?repo=YOUR_DID&collection=world.ptah.world&rkey=RECORD_KEY"
 ```
 
 List all records of a type in a repository:
 
 ```bash
-curl "https://public.api.bsky.app/xrpc/com.atproto.repo.listRecords?repo=YOUR_DID&collection=world.ptah.world"
+curl "https://YOUR_PDS/xrpc/com.atproto.repo.listRecords?repo=YOUR_DID&collection=world.ptah.world"
 ```
 
 These work for any collection — `world.ptah.character`, `world.ptah.action`, etc.
