@@ -146,6 +146,15 @@
               "maxGraphemes": 256
             },
             "description": "Names of those who shot the picture, as stated by this record's creator, for people who have no account"
+          },
+          "recordingBy": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 2560,
+              "maxGraphemes": 256
+            },
+            "description": "Names of those who recorded the sound, as stated by this record's creator, for people who have no account"
           }
         }
       }

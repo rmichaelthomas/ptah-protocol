@@ -32,7 +32,7 @@
           },
           "contributionType": {
             "type": "string",
-            "knownValues": ["originator", "coauthor", "contributor", "editor", "translator", "illustrator", "performer", "producer", "engineer", "host", "sponsor"],
+            "knownValues": ["originator", "coauthor", "contributor", "editor", "translator", "illustrator", "performer", "producer", "engineer", "host", "sponsor", "writer", "publisher", "owner", "videographer"],
             "description": "The type of contribution"
           },
           "description": {

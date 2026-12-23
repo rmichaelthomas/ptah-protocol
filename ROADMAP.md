@@ -12,6 +12,7 @@ The Ptah Protocol is in active development. Here's where things stand and where 
 - Rhyme record type (world.ptah.rhyme) — signed resemblance claims
 - Licensing fields on Usage, a `use` relationship on Trace, `sameAs` links on Log and Event, and a permission set for sign-in
 - A `video` right, marks and file fingerprints on Log, and part-level claims on Origin
+- Part pointers on Usage and Trace, so a licence or a recorded use can name single songs
 - Shared definitions file (world.ptah.defs)
 - Four example world chains (RENAISSANCE, MCU, Spades, tabletop RPG) demonstrating thirteen record types
 - Production schemas published to the ATProto network under `world.ptah.*`

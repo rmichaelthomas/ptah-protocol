@@ -1,6 +1,6 @@
 # Ptah Protocol Specification
 
-**Version:** 1.2.0
+**Version:** 1.3.0
 **Namespace:** `world.ptah.*`
 **Status:** Production schemas published and live on the ATProto network.
 
@@ -206,6 +206,7 @@ The world's history book. What separates the protocol from a game or a social fe
 | `recordingOwnedBy` | array of string | | Names of owners of the sound recording, as stated by the creator, for owners who have no account. Max 2,560 bytes / 256 graphemes per entry. |
 | `videoOwnedBy` | array of string | | Names of owners of the picture, as stated by the creator, for owners who have no account. Max 2,560 bytes / 256 graphemes per entry. |
 | `videoBy` | array of string | | Names of those who shot the picture, as stated by the creator. Max 2,560 bytes / 256 graphemes per entry. |
+| `recordingBy` | array of string | | Names of those who recorded the sound, as stated by the creator. Max 2,560 bytes / 256 graphemes per entry. |
 
 Note: Log uses `title` instead of `name` — log entries are narrative texts, not entities.
 
@@ -257,7 +258,7 @@ The attribution and permission layer. Tracks who contributed what and under what
 | `worldReference` | string (at-uri) | ✦ | Which world they're contributing to. |
 | `createdAt` | string (datetime) | ✦ | Timestamp. |
 | `targetReference` | string (at-uri) | | The specific record being contributed to. |
-| `contributionType` | string | | `knownValues`: `originator`, `coauthor`, `contributor`, `editor`, `translator`, `illustrator`, `performer`, `producer`, `engineer`, `host`, `sponsor`. |
+| `contributionType` | string | | `knownValues`: `originator`, `coauthor`, `contributor`, `editor`, `translator`, `illustrator`, `performer`, `producer`, `engineer`, `host`, `sponsor`, `writer`, `publisher`, `owner`, `videographer`. |
 | `description` | string | | Description of what was contributed. Max 10,240 bytes / 1,024 graphemes. |
 | `originatorApproval` | string | | `knownValues`: `approved`, `pending`, `rejected`, `notRequired`. |
 | `publicDomainCompliance` | string | | `knownValues`: `compliant`, `pending`, `disputed`, `notApplicable`. |
@@ -267,6 +268,8 @@ The attribution and permission layer. Tracks who contributed what and under what
 | `targetPart` | string | | The key of one part inside the target record, such as one mark in a log. Absent = the whole record. Max 64 bytes. |
 
 Note: Origin uses `contributorDID` instead of `creatorDID` — the contributor is the person adding, distinct from the world originator.
+
+A part of a record is named by its key. `targetPart` here, `workParts` on Usage and `sourceParts` on Trace all carry the `key` of a `mark` in a Log.
 
 ### attributionEntry object
 
@@ -364,6 +367,7 @@ Tracks lineage between works. The paper trail from one work to another.
 | `description` | string | | Context about the relationship. Max 10,240 bytes / 1,024 graphemes. |
 | `clearanceStatus` | string | | `knownValues`: `cleared`, `pending`, `disputed`, `notRequired`. |
 | `usageReference` | ref → `com.atproto.repo.strongRef` | | The exact usage record this work relies on for its clearance, pinned by content hash. |
+| `sourceParts` | array of string | | Keys of the parts of the source work this relationship is about, such as the marks of the songs that were used. Absent = the whole work. Max 64 bytes per entry. |
 
 ---
 
@@ -391,6 +395,7 @@ Terms and permissions for a work. What's allowed, where, for how long, and under
 | `permittedUses` | array of string | | `knownValues`: `livestream`, `onDemandVideo`, `compilation`, `clip`, `podcast`, `audiovisual`, `broadcast`, `promotional`, `brandedContent`. A use not listed is not permitted. Max 640 bytes / 64 graphemes per entry. |
 | `excludedUses` | array of string | | `knownValues`: `aiTraining`, `voiceCloning`, `advertising`, `political`, `brandedContent`, `standaloneRelease`, `ownershipClaim`. Uses refused outright. Max 640 bytes / 64 graphemes per entry. |
 | `termsUri` | string (uri) | | Address of the full terms. `terms` carries the short summary. |
+| `workParts` | array of string | | Keys of the parts of the work these terms cover, such as the marks of single songs in a log. Absent = the whole work. Max 64 bytes per entry. |
 
 ---
 

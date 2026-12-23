@@ -139,6 +139,14 @@
             "type": "string",
             "format": "uri",
             "description": "Address of the full text of these terms. The terms field carries the short human-readable summary"
+          },
+          "workParts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "description": "Keys of the parts of the work these terms cover, such as the marks of single songs in a log. Absent means the whole work"
           }
         }
       }
