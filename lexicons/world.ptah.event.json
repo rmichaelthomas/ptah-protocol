@@ -98,6 +98,14 @@
               "world.ptah.defs#canonicalStatusApocryphal"
             ],
             "description": "The canonical standing of this event"
+          },
+          "sameAs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Other records or public addresses for this same event, such as its entry in a shared calendar"
           }
         }
       }

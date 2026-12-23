@@ -1,0 +1,100 @@
+{
+  "lexicon": 1,
+  "id": "world.ptah.rhyme",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A signed claim of resemblance. One person's judgement that a work or artist is like another. It asserts no derivation, lineage, or rights claim — for those, see world.ptah.trace.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": ["claimantDID", "createdAt", "subject", "reference"],
+        "properties": {
+          "claimantDID": {
+            "type": "string",
+            "format": "did",
+            "description": "The permanent identity of the person making the claim"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Timestamp when this claim was made"
+          },
+          "subject": {
+            "type": "union",
+            "refs": ["#recordTarget", "#accountTarget", "#externalTarget"],
+            "description": "The work or artist the claim is about"
+          },
+          "reference": {
+            "type": "union",
+            "refs": ["#recordTarget", "#accountTarget", "#externalTarget"],
+            "description": "The work or artist the subject is being likened to"
+          },
+          "aspect": {
+            "type": "string",
+            "maxLength": 640,
+            "maxGraphemes": 64,
+            "knownValues": ["sound", "voice", "style", "mood", "theme", "structure"],
+            "description": "What the resemblance is in"
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 10240,
+            "maxGraphemes": 1024,
+            "description": "The claimant's own words about the resemblance"
+          },
+          "basisReference": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "A record showing why the claimant is placed to judge, such as their witness action at the event where they heard the subject"
+          },
+          "worldReference": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "Reference to a world both sides share, if there is one. Optional by design: a resemblance usually spans works that share no world"
+          }
+        }
+      }
+    },
+    "recordTarget": {
+      "type": "object",
+      "description": "A work that exists as a record on the network",
+      "required": ["uri"],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "at-uri"
+        }
+      }
+    },
+    "accountTarget": {
+      "type": "object",
+      "description": "An artist with an account on the network",
+      "required": ["did"],
+      "properties": {
+        "did": {
+          "type": "string",
+          "format": "did"
+        }
+      }
+    },
+    "externalTarget": {
+      "type": "object",
+      "description": "A work or artist with no record or account on the network, named by a public identifier such as a MusicBrainz address",
+      "required": ["uri", "name"],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "uri",
+          "description": "A stable public address for the work or artist"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 2560,
+          "maxGraphemes": 256,
+          "description": "The name as the claimant gives it"
+        }
+      }
+    }
+  }
+}
