@@ -75,3 +75,27 @@ Written by `scripts/verify-session-fields.mjs`. Baseline: `45317ee`. 71 passed, 
 | H | examples/shattered-reach.md: every record conforms to its schema | pass | 10 records |
 | G | lint: every file has the same findings as the 1.1 baseline | pass | 35 findings, all pre-existing |
 | G | evolution check reached the network and found nothing breaking | pass | 🟢 world.ptah.log, 🟢 world.ptah.origin, 🟢 world.ptah.usage |
+
+## Publication
+
+Published December 23, 2026 with `goat lex publish --update` from `did:plc:l45z35sxxjuobp5q65a5vu22`. The three updated schemas were then resolved from the network and compared with their local files; the rest were compared with `goat lex status`.
+
+| Schema | Action | Network matches local |
+|---|---|---|
+| `world.ptah.action` | unchanged | yes |
+| `world.ptah.authCreativeRecords` | unchanged | yes |
+| `world.ptah.cadence` | unchanged | yes |
+| `world.ptah.character` | unchanged | yes |
+| `world.ptah.collection` | unchanged | yes |
+| `world.ptah.defs` | unchanged | yes |
+| `world.ptah.event` | unchanged | yes |
+| `world.ptah.flax` | unchanged | yes |
+| `world.ptah.location` | unchanged | yes |
+| `world.ptah.log` | updated | yes |
+| `world.ptah.origin` | updated | yes |
+| `world.ptah.rhyme` | unchanged | yes |
+| `world.ptah.template` | unchanged | yes |
+| `world.ptah.trace` | unchanged | yes |
+| `world.ptah.usage` | updated | yes |
+| `world.ptah.version` | unchanged | yes |
+| `world.ptah.world` | unchanged | yes |
