@@ -103,6 +103,49 @@
               "format": "uri"
             },
             "description": "Other records or public addresses for this same work, such as a video or audio recording of it hosted elsewhere"
+          },
+          "marks": {
+            "type": "array",
+            "items": {
+              "type": "ref",
+              "ref": "#mark"
+            },
+            "description": "Named points inside the work, in order, such as where each song starts in a recorded performance"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "ref",
+              "ref": "#fileItem"
+            },
+            "description": "Files of this work kept outside the record, each with its fingerprint, such as a master picture file and a master sound file"
+          },
+          "recordingOwnedBy": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 2560,
+              "maxGraphemes": 256
+            },
+            "description": "Names of owners of the sound recording, as stated by this record's creator, for owners who have no account. An owner with an account is credited by their own origin record"
+          },
+          "videoOwnedBy": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 2560,
+              "maxGraphemes": 256
+            },
+            "description": "Names of owners of the picture, as stated by this record's creator, for owners who have no account. An owner with an account is credited by their own origin record"
+          },
+          "videoBy": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 2560,
+              "maxGraphemes": 256
+            },
+            "description": "Names of those who shot the picture, as stated by this record's creator, for people who have no account"
           }
         }
       }
@@ -135,6 +178,105 @@
         "duration": {
           "type": "integer",
           "description": "Duration in seconds for audio/video"
+        }
+      }
+    },
+    "mark": {
+      "type": "object",
+      "description": "A named point inside a work, with what its creator states about the part that starts there",
+      "required": ["key", "offsetMs"],
+      "properties": {
+        "key": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "A short identifier for this mark, unique within the record. Other records use it to point at this part"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 2560,
+          "maxGraphemes": 256,
+          "description": "What this part is called, such as a song title"
+        },
+        "offsetMs": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Where this part starts, in milliseconds from the start of the work"
+        },
+        "writtenBy": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 2560,
+            "maxGraphemes": 256
+          },
+          "description": "Names of writers, as stated by this record's creator, for writers who have no account. A writer with an account is credited by their own origin record"
+        },
+        "publishedBy": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 2560,
+            "maxGraphemes": 256
+          },
+          "description": "Names of publishers of the underlying work, as stated by this record's creator"
+        },
+        "societies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 640,
+            "maxGraphemes": 64
+          },
+          "description": "Performing rights societies the underlying work is registered with, as stated by this record's creator"
+        },
+        "workCode": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "A standard identifier for the underlying work, such as an ISWC"
+        },
+        "recordingCode": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "A standard identifier for the recording of this part, such as an ISRC"
+        }
+      }
+    },
+    "fileItem": {
+      "type": "object",
+      "description": "A file of this work kept outside the record",
+      "required": ["uri", "fingerprint"],
+      "properties": {
+        "role": {
+          "type": "string",
+          "maxLength": 640,
+          "maxGraphemes": 64,
+          "knownValues": ["picture", "sound"],
+          "description": "What the file carries"
+        },
+        "uri": {
+          "type": "string",
+          "format": "uri",
+          "description": "Where the file is"
+        },
+        "fingerprint": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "SHA-256 of the file's bytes, in lowercase hexadecimal"
+        },
+        "mimeType": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "The MIME type of the file"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Size of the file in bytes"
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Length of the file in milliseconds"
         }
       }
     }

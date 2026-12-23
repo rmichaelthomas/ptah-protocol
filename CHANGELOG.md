@@ -10,6 +10,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- `world.ptah.usage` — `video` joins `recording` and `composition` as a value of `rightsGranted`.
+- `world.ptah.log` — optional `marks` (named points inside a work, each with stated writers, publishers, societies, a work code and a recording code) and `files` (outside files with their fingerprints), plus stated owner names `recordingOwnedBy`, `videoOwnedBy` and `videoBy` for people with no account.
+- `world.ptah.origin` — optional `rights` (`recording`, `composition`, `video`) and `targetPart`, so a contributor can claim a share of one right in one part of a work.
 - `world.ptah.rhyme` — signed resemblance claims. One person's judgement that a work or artist is like another, with no claim of derivation or rights. The one core record whose world reference is optional. Brings the protocol to fifteen record types plus shared `defs`; earlier counts included `defs`.
 - `world.ptah.usage` — six optional fields: `licenseeDID`, `coGrantors`, `rightsGranted` (`recording`, `composition`), `permittedUses` (`livestream`, `onDemandVideo`, `compilation`, `clip`, `podcast`, `audiovisual`, `broadcast`, `promotional`, `brandedContent`), `excludedUses` (`aiTraining`, `voiceCloning`, `advertising`, `political`, `brandedContent`, `standaloneRelease`, `ownershipClaim`), `termsUri`.
 - `world.ptah.trace` — `use` relationship value and optional `usageReference`, pinning the exact terms a work relies on.
