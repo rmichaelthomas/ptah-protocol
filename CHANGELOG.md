@@ -10,6 +10,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- `world.ptah.usage` — optional `workParts`, so terms can cover single parts of a work, such as some songs of a session and not others.
+- `world.ptah.trace` — optional `sourceParts`, so a recorded use can say which parts of the source were used.
+- `world.ptah.origin` — `contributionType` values `writer`, `publisher`, `owner`, `videographer`.
+- `world.ptah.log` — optional `recordingBy`, a stated name for whoever recorded the sound and has no account.
 - `world.ptah.usage` — `video` joins `recording` and `composition` as a value of `rightsGranted`.
 - `world.ptah.log` — optional `marks` (named points inside a work, each with stated writers, publishers, societies, a work code and a recording code) and `files` (outside files with their fingerprints), plus stated owner names `recordingOwnedBy`, `videoOwnedBy` and `videoBy` for people with no account.
 - `world.ptah.origin` — optional `rights` (`recording`, `composition`, `video`) and `targetPart`, so a contributor can claim a share of one right in one part of a work.

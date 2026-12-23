@@ -69,6 +69,14 @@
             "type": "ref",
             "ref": "com.atproto.repo.strongRef",
             "description": "The exact usage record this work relies on for its clearance, pinned by content hash"
+          },
+          "sourceParts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "description": "Keys of the parts of the source work this relationship is about, such as the marks of the songs that were used. Absent means the whole work"
           }
         }
       }
