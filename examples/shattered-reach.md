@@ -30,7 +30,7 @@ Total: 10 records.
   "name": "The Shattered Reach",
   "creatorDID": "did:plc:gm01",
   "description": "A homebrew campaign world. The northern coast was shattered by a magical cataclysm a century ago. The islands that remain are connected by unstable bridges of frozen arcane energy. Three factions fight for control of the bridges. The party landed on the wrong island at the wrong time.",
-  "sourceType": "collaborativeCommons",
+  "sourceType": "world.ptah.defs#sourceTypeCollaborativeCommons",
   "governanceMode": "governed",
   "renderingHints": {
     "tone": "epic, dangerous, weird",
@@ -44,7 +44,7 @@ Total: 10 records.
 
 **AT URI:** `at://did:plc:gm01/world.ptah.world/shattered-reach`
 
-`sourceType: collaborativeCommons` — a tabletop campaign is inherently collaborative. The GM creates the world but the players shape it through play. `governanceMode: governed` — the GM has final say on canon.
+`sourceType: world.ptah.defs#sourceTypeCollaborativeCommons` — a tabletop campaign is inherently collaborative. The GM creates the world but the players shape it through play. `governanceMode: governed` — the GM has final say on canon.
 
 ---
 
@@ -142,7 +142,7 @@ Created by the GM's DID, not a player. The `controlType: exclusive` means only t
   "locationType": "territory",
   "depthIndex": 0,
   "locationProperties": {
-    "climate": "Cold coastal. Permanent fog at sea level. Clear and biting wind above the bridge line.",
+    "climate": "cold coastal, permanent fog below, biting wind above the bridges",
     "population": "Scattered settlements on the larger islands. Maybe 3,000 total.",
     "controllingFaction": "Contested — three factions, none dominant",
     "notableHistory": "The Shattering occurred roughly 100 years ago. No one agrees on the cause."
@@ -214,7 +214,6 @@ A third player joins the campaign in session 2.
   "contributionType": "contributor",
   "targetReference": "at://did:plc:player07/world.ptah.character/new-pc",
   "originatorApproval": "approved",
-  "canonicalStatus": "world.ptah.defs#canonicalStatusOfficial",
   "attributionChain": [
     {
       "contributorDID": "did:plc:gm01",

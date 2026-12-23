@@ -5,7 +5,7 @@
 # The Ptah Protocol
 
 [![License: MIT / Apache-2.0](https://img.shields.io/badge/license-MIT%20%7C%20Apache--2.0-c9a84c?style=flat-square&labelColor=1a251d)](LICENSE)
-[![Schemas](https://img.shields.io/badge/schemas-15%20live-5a9a6a?style=flat-square&labelColor=1a251d)](lexicons/)
+[![Schemas](https://img.shields.io/badge/schemas-17%20live-5a9a6a?style=flat-square&labelColor=1a251d)](lexicons/)
 [![Network](https://img.shields.io/badge/network-AT%20Protocol-4a9fd4?style=flat-square&labelColor=1a251d)](https://atproto.com)
 [![Status](https://img.shields.io/badge/status-schema%20complete-5a9a6a?style=flat-square&labelColor=1a251d)](ROADMAP.md)
 [![Website](https://img.shields.io/badge/website-ptah.world-c9a84c?style=flat-square&labelColor=1a251d)](https://ptah.world)
@@ -80,6 +80,7 @@ The protocol defines fifteen record types plus a shared definitions file.
 | Trace | `world.ptah.trace` | Lineage between works — cover, remix, adaptation, sample, sequel, fork. Includes clearance status. |
 | Usage | `world.ptah.usage` | Terms and permissions. What's allowed, where, for how long, and under what conditions. |
 | Version | `world.ptah.version` | Edit history within a work. Every version, every change, linked to its predecessor. |
+| Rhyme | `world.ptah.rhyme` | A signed claim of resemblance. One person's judgement that a work or artist is like another. Claims no derivation and no rights. |
 | Flax | `world.ptah.flax` | Participation signal. One per account, fixed key `self`. Used by AppViews for discovery. |
 | Defs | `world.ptah.defs` | Shared token definitions referenced across all record types. |
 
@@ -100,7 +101,7 @@ The protocol defines fifteen record types plus a shared definitions file.
 ## Schema Design Decisions
 
 - **`knownValues` over `enum` everywhere.** Fields use open-ended known value sets rather than closed enumerations, allowing extensibility without breaking changes.
-- **Consistent required fields.** Core records require a creator DID, a world reference, and a creation timestamp. Most also require a name or title. Everything else is optional.
+- **Consistent required fields.** Core records require a creator DID, a world reference, and a creation timestamp. Most also require a name or title. Everything else is optional. Rhyme is the exception: its world reference is optional.
 - **Typed flexible properties.** Freeform metadata uses named object definitions with explicit optional fields rather than untyped key-value pairs.
 - **String length limits.** Names: 640 bytes / 64 graphemes. Descriptions: 10,240 bytes / 1,024 graphemes. Log content: 102,400 bytes / 10,000 graphemes.
 - **AT URI references throughout.** All cross-record references use the `at-uri` format, making every relationship in the record chain resolvable on the network.
@@ -109,7 +110,7 @@ The protocol defines fifteen record types plus a shared definitions file.
 
 ## Network Publication
 
-Production schemas are published as `com.atproto.lexicon.schema` records in the [@ptah.world](https://blacksky.community/profile/ptah.world) repository under the `world.ptah.*` namespace. All fifteen schemas are live and resolvable on the ATProto network.
+Production schemas are published as `com.atproto.lexicon.schema` records in the [@ptah.world](https://blacksky.community/profile/ptah.world) repository under the `world.ptah.*` namespace. All fifteen record schemas, the shared definitions, and the `world.ptah.authCreativeRecords` permission set are live and resolvable on the ATProto network.
 
 Lexicon resolution is wired via DNS TXT record:
 - `_lexicon.ptah.world` → `did=did:plc:l45z35sxxjuobp5q65a5vu22`
@@ -140,6 +141,7 @@ ptah-protocol/
 ├── GETTING_STARTED.md
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
 ├── examples/
 │   ├── README.md
 │   ├── renaissance.md
@@ -149,8 +151,13 @@ ptah-protocol/
 ├── GLOSSARY.md
 ├── ROADMAP.md
 ├── LICENSE
+├── og_image.png
+├── scripts/
+│   ├── verify-additions.mjs
+│   └── verify-additions.md
 └── lexicons/
     ├── world.ptah.action.json
+    ├── world.ptah.authCreativeRecords.json
     ├── world.ptah.cadence.json
     ├── world.ptah.character.json
     ├── world.ptah.collection.json
@@ -160,6 +167,7 @@ ptah-protocol/
     ├── world.ptah.location.json
     ├── world.ptah.log.json
     ├── world.ptah.origin.json
+    ├── world.ptah.rhyme.json
     ├── world.ptah.template.json
     ├── world.ptah.trace.json
     ├── world.ptah.usage.json

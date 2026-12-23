@@ -9,8 +9,10 @@ The Ptah Protocol is in active development. Here's where things stand and where 
 **Done:**
 - Fifteen record types defined and formalized as Lexicon JSON
 - Cadence record type (world.ptah.cadence) — temporal orchestration primitive
+- Rhyme record type (world.ptah.rhyme) — signed resemblance claims
+- Licensing fields on Usage, a `use` relationship on Trace, `sameAs` links on Log and Event, and a permission set for sign-in
 - Shared definitions file (world.ptah.defs)
-- Four example world chains (RENAISSANCE, MCU, Spades, tabletop RPG) demonstrating all record types
+- Four example world chains (RENAISSANCE, MCU, Spades, tabletop RPG) demonstrating thirteen record types
 - Production schemas published to the ATProto network under `world.ptah.*`
 - Schemas promoted from `world.ptah.temp.*` to production `world.ptah.*` namespace
 - Domain, DNS, Blacksky account, and website live

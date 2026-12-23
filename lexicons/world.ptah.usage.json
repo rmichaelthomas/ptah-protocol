@@ -69,6 +69,75 @@
             "type": "string",
             "knownValues": ["allRightsReserved", "creativeCommons", "publicDomain", "custom"],
             "description": "The type of license"
+          },
+          "licenseeDID": {
+            "type": "string",
+            "format": "did",
+            "description": "Who these terms are granted to. Absent means the terms are an open offer to anyone who meets them"
+          },
+          "coGrantors": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "did"
+            },
+            "description": "Other accounts whose matching terms are required before these terms take effect, such as a duet partner or co-owner"
+          },
+          "rightsGranted": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 640,
+              "maxGraphemes": 64,
+              "knownValues": [
+                "recording",
+                "composition"
+              ]
+            },
+            "description": "Which rights in the work the grantor is granting. Rights not listed are not granted by this record"
+          },
+          "permittedUses": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 640,
+              "maxGraphemes": 64,
+              "knownValues": [
+                "livestream",
+                "onDemandVideo",
+                "compilation",
+                "clip",
+                "podcast",
+                "audiovisual",
+                "broadcast",
+                "promotional",
+                "brandedContent"
+              ]
+            },
+            "description": "The specific uses these terms permit. A use not listed is not permitted by this record"
+          },
+          "excludedUses": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 640,
+              "maxGraphemes": 64,
+              "knownValues": [
+                "aiTraining",
+                "voiceCloning",
+                "advertising",
+                "political",
+                "brandedContent",
+                "standaloneRelease",
+                "ownershipClaim"
+              ]
+            },
+            "description": "Uses these terms refuse outright, whatever else they permit"
+          },
+          "termsUri": {
+            "type": "string",
+            "format": "uri",
+            "description": "Address of the full text of these terms. The terms field carries the short human-readable summary"
           }
         }
       }

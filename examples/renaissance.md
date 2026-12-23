@@ -4,7 +4,7 @@
 
 RENAISSANCE is the attribution showcase. A modern album with over a hundred contributors — producers, writers, sampled artists, featured performers. The protocol's Origin, Trace, and Usage records exist for exactly this kind of complexity. Every sample is traceable. Every contribution is attributed. Every permission is documented.
 
-This world demonstrates every record type in the protocol, including the six new production types: Collection, Trace, Usage, Version, Flax, and Defs (referenced throughout).
+This world demonstrates thirteen of the protocol's record types, including Collection, Trace, Usage, Version, and Flax. Defs is referenced throughout.
 
 ## What This Chain Contains
 
@@ -20,8 +20,9 @@ This world demonstrates every record type in the protocol, including the six new
 - 2 Trace records (Show Me Love sample, I Feel Love sample)
 - 1 Usage record (Album Licensing Terms)
 - 1 Version record (Album Release Version)
+- 1 Flax record (Declaring Participation)
 
-Total: 18 records across all 14 record types.
+Total: 19 records across 13 record types.
 
 ---
 
@@ -33,13 +34,13 @@ Total: 18 records across all 14 record types.
   "name": "RENAISSANCE",
   "creatorDID": "did:plc:renaissance01",
   "description": "The album as a world. RENAISSANCE is a house music cathedral built by Beyoncé and over a hundred collaborators — producers, writers, sampled artists, featured vocalists. It traces a lineage from Chicago house to Detroit techno to New York ballroom to Houston bounce. Every track is an act of attribution. Every sample is a citation. The dancefloor is the canon.",
-  "sourceType": "originalIP",
+  "sourceType": "world.ptah.defs#sourceTypeOriginalIP",
   "governanceMode": "governed",
   "renderingHints": {
     "tone": "joyful, defiant, ancestral",
     "era": "2022, drawing from 1970s–1990s dance music",
     "genre": "house, dance, Afrofuturist pop",
-    "aesthetic": "silver chrome, disco mirrors, sweat, strobe light, the four-on-the-floor kick"
+    "aesthetic": "silver chrome, disco mirrors, sweat, strobe light"
   },
   "createdAt": "2022-07-29T00:00:00Z"
 }
@@ -47,7 +48,7 @@ Total: 18 records across all 14 record types.
 
 **AT URI:** `at://did:plc:renaissance01/world.ptah.world/renaissance`
 
-`sourceType: originalIP` — this is an original commercial work. `governanceMode: governed` because one person controls the world, even with a hundred contributors. Beyoncé is the architect. Everyone else is credited, but the world is hers.
+`sourceType: world.ptah.defs#sourceTypeOriginalIP` — this is an original commercial work. `governanceMode: governed` because one person controls the world, even with a hundred contributors. Beyoncé is the architect. Everyone else is credited, but the world is hers.
 
 ---
 
@@ -518,13 +519,30 @@ Two Trace records, two samples, two lineages. Each one links a source work to a 
 
 ---
 
+### Record 19 — Flax: Declaring Participation
+
+```json
+{
+  "$type": "world.ptah.flax",
+  "displayName": "RENAISSANCE",
+  "bio": "The account behind the RENAISSANCE world. A house music cathedral, with every sample cited and every contributor credited.",
+  "createdAt": "2022-07-28T23:59:00Z"
+}
+```
+
+**AT URI:** `at://did:plc:renaissance01/world.ptah.flax/self`
+
+Shown last, written first. Flax belongs to the account, not the world, so there is no `worldReference` and no `creatorDID` — the DID in the AT URI already says whose it is. The record key is always `self`: one per account. An AppView that finds this record knows to look for everything else in the repository.
+
+---
+
 ## What This World Demonstrates
 
 **Complex attribution.** The Origin record's `attributionChain` holds five contributors with roles and split percentages. The real album has over a hundred. The array scales — add entries, the structure holds.
 
 **Sampling lineage.** Two Trace records map two samples from source to derived work. Every sample has a named relationship (`sample`), a clearance status (`cleared`), and a description. The paper trail is machine-readable and permanent.
 
-**All 14 record types.** RENAISSANCE uses every record type in the protocol: World, Template, Character, Location, Action, Event, Log, Origin, Collection, Trace, Usage, Version — plus Flax and Defs referenced throughout via `canonicalStatus` values. No other example world exercises the full schema.
+**13 record types.** RENAISSANCE uses thirteen of the protocol's record types: World, Template, Character, Location, Action, Event, Log, Origin, Collection, Trace, Usage, Version, Flax — plus Defs, referenced throughout via `sourceType` and `canonicalStatus` values. No other example world uses as many.
 
 **The difference between originator and collaborator.** Beyoncé has no `templateReference` — she is the world, not an instance of it. Big Freedia has a `templateReference` pointing to the Featured Artist template. Donna Summer has `controlType: open` because she is a sampled presence, not a living participant. Three characters, three different relationships to the world.
 

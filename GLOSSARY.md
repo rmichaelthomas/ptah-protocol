@@ -38,9 +38,13 @@ Terms used across the Ptah Protocol documentation, covering protocol infrastruct
 
 **PDS (Personal Data Server)** — Where your ATProto data lives. Your records, your identity, your repository. Blacksky runs a PDS. Bluesky runs a PDS. You can run your own. The protocol doesn't care which PDS hosts the data — records are portable.
 
+**Permission Set** — A published bundle of permissions an app can ask for at sign-in under one plain name. Ptah's is `world.ptah.authCreativeRecords`.
+
 **Record** — A single piece of structured data in an ATProto repository. A Bluesky post is a record. A Ptah World is a record. A Ptah Character is a record. Records are signed, timestamped, and attributed to the DID that created them.
 
-**Trace** — A record tracking lineage between works. The paper trail from one work to another — cover, remix, adaptation, translation, sample, interpolation, response, sequel, spinoff, excerpt, remake, or fork. Includes clearance status for rights management.
+**Rhyme** — A record in which one person signs a claim that a work or artist is like another. It is an opinion, not a statement of lineage: nothing in a Rhyme says one thing came from the other. Compare **Trace**.
+
+**Trace** — A record tracking lineage between works. The paper trail from one work to another — cover, remix, adaptation, translation, sample, interpolation, response, sequel, spinoff, excerpt, remake, fork, or use. Includes clearance status for rights management.
 
 **unlockCondition** — A human-readable description on a Cadence record of what triggers the next release or access change. Used with `gated` and `sequential` cadence types to describe conditions like "complete chapter 3 to unlock chapter 4" or "reach 1,000 supporters to release the bonus track."
 

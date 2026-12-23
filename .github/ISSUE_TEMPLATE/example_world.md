@@ -31,6 +31,7 @@ Which `world.ptah.*` record types does your example use? Check all that apply.
 - [ ] `world.ptah.trace`
 - [ ] `world.ptah.usage`
 - [ ] `world.ptah.version`
+- [ ] `world.ptah.rhyme`
 - [ ] `world.ptah.flax`
 
 ## Is This a Live World?

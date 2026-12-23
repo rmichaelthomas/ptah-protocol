@@ -29,7 +29,7 @@ Total: 11 records. No Template record — Spades players are themselves, not ins
   "name": "Blacksky Spades",
   "creatorDID": "did:plc:spadeshost01",
   "description": "Competitive Spades on the open network. Partners, bids, books, and Boston. Every hand is recorded. Every result is permanent. Talk your trash — it's on the record too.",
-  "sourceType": "originalIP",
+  "sourceType": "world.ptah.defs#sourceTypeOriginalIP",
   "governanceMode": "governed",
   "renderingHints": {
     "tone": "competitive, social, sharp",
@@ -43,7 +43,7 @@ Total: 11 records. No Template record — Spades players are themselves, not ins
 
 **AT URI:** `at://did:plc:spadeshost01/world.ptah.world/blacksky-spades`
 
-`sourceType: originalIP` — this isn't a public domain adaptation. It's an original competitive world built on the protocol.
+`sourceType: world.ptah.defs#sourceTypeOriginalIP` — this isn't a public domain adaptation. It's an original competitive world built on the protocol.
 
 ---
 

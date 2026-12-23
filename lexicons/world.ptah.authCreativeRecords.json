@@ -1,0 +1,34 @@
+{
+  "lexicon": 1,
+  "id": "world.ptah.authCreativeRecords",
+  "defs": {
+    "main": {
+      "type": "permission-set",
+      "title": "Ptah creative records",
+      "detail": "Create and manage your own creative records: your works, credits, terms, and the things you witnessed or vouched for",
+      "permissions": [
+        {
+          "type": "permission",
+          "resource": "repo",
+          "collection": [
+            "world.ptah.world",
+            "world.ptah.character",
+            "world.ptah.action",
+            "world.ptah.template",
+            "world.ptah.collection",
+            "world.ptah.cadence",
+            "world.ptah.trace",
+            "world.ptah.event",
+            "world.ptah.log",
+            "world.ptah.origin",
+            "world.ptah.location",
+            "world.ptah.usage",
+            "world.ptah.version",
+            "world.ptah.flax",
+            "world.ptah.rhyme"
+          ]
+        }
+      ]
+    }
+  }
+}
