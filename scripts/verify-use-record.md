@@ -68,3 +68,27 @@ Written by `scripts/verify-use-record.mjs`. Baseline: `c90e625`. 64 passed, 0 fa
 | H | examples/shattered-reach.md: every record conforms to its schema | pass | 10 records |
 | G | lint: every file has the same findings as the 1.1 baseline | pass | 35 findings, all pre-existing |
 | G | evolution check reached the network and found nothing breaking | pass | 🟢 world.ptah.rhyme, 🟢 world.ptah.trace |
+
+## Publication
+
+Published December 23, 2026 with `goat lex publish --update` from `did:plc:l45z35sxxjuobp5q65a5vu22`. The two updated schemas were then resolved from the network and compared with their local files; the rest were compared with `goat lex status`. The local DNS server was not answering, so the network checks and the publish used goat v0.2.3 rebuilt to ask 1.1.1.1 instead; nothing else in it was changed.
+
+| Schema | Action | Network matches local |
+|---|---|---|
+| `world.ptah.action` | unchanged | yes |
+| `world.ptah.authCreativeRecords` | unchanged | yes |
+| `world.ptah.cadence` | unchanged | yes |
+| `world.ptah.character` | unchanged | yes |
+| `world.ptah.collection` | unchanged | yes |
+| `world.ptah.defs` | unchanged | yes |
+| `world.ptah.event` | unchanged | yes |
+| `world.ptah.flax` | unchanged | yes |
+| `world.ptah.location` | unchanged | yes |
+| `world.ptah.log` | unchanged | yes |
+| `world.ptah.origin` | unchanged | yes |
+| `world.ptah.rhyme` | updated | yes |
+| `world.ptah.template` | unchanged | yes |
+| `world.ptah.trace` | updated | yes |
+| `world.ptah.usage` | unchanged | yes |
+| `world.ptah.version` | unchanged | yes |
+| `world.ptah.world` | unchanged | yes |
