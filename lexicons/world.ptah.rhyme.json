@@ -22,12 +22,12 @@
           },
           "subject": {
             "type": "union",
-            "refs": ["#recordTarget", "#accountTarget", "#externalTarget"],
+            "refs": ["#recordTarget", "#accountTarget", "#externalTarget", "#nameTarget"],
             "description": "The work or artist the claim is about"
           },
           "reference": {
             "type": "union",
-            "refs": ["#recordTarget", "#accountTarget", "#externalTarget"],
+            "refs": ["#recordTarget", "#accountTarget", "#externalTarget", "#nameTarget"],
             "description": "The work or artist the subject is being likened to"
           },
           "aspect": {
@@ -88,6 +88,19 @@
           "format": "uri",
           "description": "A stable public address for the work or artist"
         },
+        "name": {
+          "type": "string",
+          "maxLength": 2560,
+          "maxGraphemes": 256,
+          "description": "The name as the claimant gives it"
+        }
+      }
+    },
+    "nameTarget": {
+      "type": "object",
+      "description": "A work or artist the claimant can name but cannot point to: no record, no account and no public address",
+      "required": ["name"],
+      "properties": {
         "name": {
           "type": "string",
           "maxLength": 2560,
