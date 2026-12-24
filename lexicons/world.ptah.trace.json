@@ -77,6 +77,25 @@
               "maxLength": 64
             },
             "description": "Keys of the parts of the source work this relationship is about, such as the marks of the songs that were used. Absent means the whole work"
+          },
+          "rights": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 640,
+              "maxGraphemes": 64,
+              "knownValues": [
+                "recording",
+                "composition",
+                "video"
+              ]
+            },
+            "description": "Which rights in the source work this relationship draws on, such as the sound recording alone or the picture alone. Absent means the relationship does not say"
+          },
+          "derivedWorkAddress": {
+            "type": "string",
+            "format": "uri",
+            "description": "A public address for the derived work when it lives outside the network. The derivedWork field still names a record"
           }
         }
       }

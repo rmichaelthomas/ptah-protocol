@@ -1,6 +1,6 @@
 # Ptah Protocol Specification
 
-**Version:** 1.3.0
+**Version:** 1.4.0
 **Namespace:** `world.ptah.*`
 **Status:** Production schemas published and live on the ATProto network.
 
@@ -368,6 +368,8 @@ Tracks lineage between works. The paper trail from one work to another.
 | `clearanceStatus` | string | | `knownValues`: `cleared`, `pending`, `disputed`, `notRequired`. |
 | `usageReference` | ref → `com.atproto.repo.strongRef` | | The exact usage record this work relies on for its clearance, pinned by content hash. |
 | `sourceParts` | array of string | | Keys of the parts of the source work this relationship is about, such as the marks of the songs that were used. Absent = the whole work. Max 64 bytes per entry. |
+| `rights` | array of string | | `knownValues`: `recording`, `composition`, `video`. Which rights in the source work this relationship draws on. Max 640 bytes / 64 graphemes per entry. |
+| `derivedWorkAddress` | string (uri) | | A public address for the derived work when it lives outside the network. `derivedWork` still names a record. |
 
 ---
 
@@ -425,8 +427,8 @@ A signed claim of resemblance. One person's judgement that a work or artist is l
 |---|---|---|---|
 | `claimantDID` | string (did) | ✦ | Who is making the claim. |
 | `createdAt` | string (datetime) | ✦ | Timestamp. |
-| `subject` | union → `#recordTarget`, `#accountTarget`, `#externalTarget` | ✦ | The work or artist the claim is about. See below. |
-| `reference` | union → `#recordTarget`, `#accountTarget`, `#externalTarget` | ✦ | The work or artist the subject is being likened to. See below. |
+| `subject` | union → `#recordTarget`, `#accountTarget`, `#externalTarget`, `#nameTarget` | ✦ | The work or artist the claim is about. See below. |
+| `reference` | union → `#recordTarget`, `#accountTarget`, `#externalTarget`, `#nameTarget` | ✦ | The work or artist the subject is being likened to. See below. |
 | `aspect` | string | | What the resemblance is in. `knownValues`: `sound`, `voice`, `style`, `mood`, `theme`, `structure`. Max 640 bytes / 64 graphemes. |
 | `note` | string | | The claimant's own words about the resemblance. Max 10,240 bytes / 1,024 graphemes. |
 | `basisReference` | string (at-uri) | | A record showing why the claimant is placed to judge, such as their witness action at the event where they heard the subject. |
@@ -442,6 +444,7 @@ Note: Rhyme is the one core record where `worldReference` is optional. A resembl
 | `accountTarget` | `did` | string (did) | ✦ | An artist with an account on the network. |
 | `externalTarget` | `uri` | string (uri) | ✦ | A stable public address for a work or artist with no record or account on the network, such as a MusicBrainz address. |
 | `externalTarget` | `name` | string | ✦ | The name as the claimant gives it. Max 2,560 bytes / 256 graphemes. |
+| `nameTarget` | `name` | string | ✦ | A work or artist the claimant can name but cannot point to. Max 2,560 bytes / 256 graphemes. |
 
 ---
 

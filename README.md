@@ -158,7 +158,9 @@ ptah-protocol/
 │   ├── verify-session-fields.mjs
 │   ├── verify-session-fields.md
 │   ├── verify-part-pointers.mjs
-│   └── verify-part-pointers.md
+│   ├── verify-part-pointers.md
+│   ├── verify-use-record.mjs
+│   └── verify-use-record.md
 └── lexicons/
     ├── world.ptah.action.json
     ├── world.ptah.authCreativeRecords.json
