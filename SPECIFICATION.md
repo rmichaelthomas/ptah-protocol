@@ -192,7 +192,7 @@ The world's history book. What separates the protocol from a game or a social fe
 | `createdAt` | string (datetime) | ✦ | Timestamp. |
 | `content` | string | | The narrative content. Max 102,400 bytes / 10,000 graphemes. |
 | `summary` | string | | A brief summary of the log content. Max 2,560 bytes / 256 graphemes. |
-| `logType` | string | | `knownValues`: `history`, `chronicle`, `essay`, `chapter`, `article`, `entry`. |
+| `logType` | string | | `knownValues`: `history`, `chronicle`, `essay`, `chapter`, `article`, `entry`, `music`, `talk`, `djSet`. |
 | `sourceReferences` | array of string (at-uri) | | Actions, events, or other logs this log derives from. The field that makes history verifiable. |
 | `characters` | array of string (at-uri) | | Character records mentioned or involved. |
 | `locationReference` | string (at-uri) | | The primary location of this log's narrative. |
@@ -232,6 +232,8 @@ Note: Log uses `title` instead of `name` — log entries are narrative texts, no
 | `societies` | array of string | | Performing rights societies the underlying work is registered with, as stated by the creator. Max 640 bytes / 64 graphemes per entry. |
 | `workCode` | string | | A standard identifier for the underlying work, such as an ISWC. Max 64 bytes. |
 | `recordingCode` | string | | A standard identifier for the recording of this part, such as an ISRC. Max 64 bytes. |
+| `performedBy` | array of string | | Stated names of whoever performed or made this part, when that is not the creator, such as each track in a DJ set. Max 2,560 bytes / 256 graphemes per entry. |
+| `label` | string | | Stated name of the label this part was released on. Max 2,560 bytes / 256 graphemes. |
 
 ### fileItem object
 
