@@ -45,7 +45,7 @@
           },
           "logType": {
             "type": "string",
-            "knownValues": ["history", "chronicle", "essay", "chapter", "article", "entry"],
+            "knownValues": ["history", "chronicle", "essay", "chapter", "article", "entry", "music", "talk", "djSet"],
             "description": "The type of log entry"
           },
           "sourceReferences": {
@@ -247,6 +247,22 @@
           "type": "string",
           "maxLength": 64,
           "description": "A standard identifier for the recording of this part, such as an ISRC"
+        },
+        "performedBy": {
+          "type": "array",
+          "maxLength": 100,
+          "items": {
+            "type": "string",
+            "maxLength": 2560,
+            "maxGraphemes": 256
+          },
+          "description": "Stated names of whoever performed or made this part, when that is not the creator, such as each track in a DJ set"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 2560,
+          "maxGraphemes": 256,
+          "description": "Stated name of the label this part was released on"
         }
       }
     },

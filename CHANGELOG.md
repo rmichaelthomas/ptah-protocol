@@ -10,6 +10,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- `world.ptah.log` — `logType` values `music`, `talk` and `djSet`, and on a mark, optional `performedBy` and `label`, so a DJ set can name the artist and label of each track.
 - `world.ptah.trace` — optional `rights` (`recording`, `composition`, `video`), so a recorded use can say which rights it drew on, and optional `derivedWorkAddress`, a public address for a derived work that lives outside the network.
 - `world.ptah.rhyme` — a fourth target, `nameTarget`, for a work or artist the claimant can name but cannot point to.
 - `world.ptah.usage` — optional `workParts`, so terms can cover single parts of a work, such as some songs of a session and not others.
